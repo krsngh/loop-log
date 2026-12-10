@@ -1,0 +1,4 @@
+# puzzle inputs: advent of code asks people not to share them
+inputs/
+__pycache__/
+.env

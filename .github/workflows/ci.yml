@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Examples and tool tests
+        run: python -m unittest -v
+      - name: README and chart match log.csv
+        run: python loop.py render --check
+      - name: A new day's file works
+        run: |
+          python loop.py new 25
+          python -m unittest -v
